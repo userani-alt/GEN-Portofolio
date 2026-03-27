@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GEN - Personal Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Poppins', 'sans-serif'] },
+                    colors: {
+                        dark: '#0f111a',
+                        card: '#1a1d2d',
+                        accent1: '#3b82f6',
+                        accent2: '#8b5cf6',
+                    },
+                    animation: {
+                        'spin-slow': 'spin 8s linear infinite',
+                        'spin-reverse': 'spin-reverse 8s linear infinite',
+                    },
+                    keyframes: {
+                        'spin-reverse': {
+                            '0%': { transform: 'rotate(0deg)' },
+                            '100%': { transform: 'rotate(-360deg)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #0f111a; color: #e2e8f0; overflow-x: hidden; }
+        .glass-card {
+            background: rgba(26, 29, 45, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .neon-text {
+            background: linear-gradient(to right, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .neon-box:hover {
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.4), 0 0 30px rgba(139, 92, 246, 0.2);
+            border-color: rgba(139, 92, 246, 0.5);
+        }
+        .cursor { display: inline-block; width: 3px; background-color: #3b82f6; margin-left: 2px; animation: blink 1s infinite; }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .cd-spin { animation: spin 4s linear infinite; }
+        .cd-spin.paused { animation-play-state: paused; }
+        .cd-spin.reverse { animation: spin-reverse 4s linear infinite; }
+        input[type=range] { -webkit-appearance: none; width: 100%; background: transparent; }
+        input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; height: 12px; width: 12px; border-radius: 50%; background: #8b5cf6; margin-top: -4px; box-shadow: 0 0 10px #8b5cf6; }
+        input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 4px; background: #334155; border-radius: 2px; }
+        #project-modal { backdrop-filter: blur(5px); }
+    </style>
+</head>
+<body class="antialiased selection:bg-accent2 selection:text-white">
+
+    <header class="min-h-screen flex flex-col justify-center items-center relative pt-20 pb-10 px-4">
+        <div class="absolute top-1/4 left-1/4 w-64 h-64 bg-accent1 rounded-full filter blur-[100px] opacity-20 animate-pulse"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-64 h-64 bg-accent2 rounded-full filter blur-[100px] opacity-20 animate-pulse delay-1000"></div>
+
+        <div class="relative z-10 flex flex-col items-center text-center space-y-6 max-w-2xl reveal">
+            <a href="https://discord.com/users/1362422010483048489" target="_blank" class="relative group block rounded-full p-1 bg-gradient-to-tr from-accent1 to-accent2 transition-transform duration-300 hover:scale-105">
+                <img src="photo.jpeg" onerror="this.src='https://ui-avatars.com/api/?name=Gen&background=0D8ABC&color=fff&size=150'" alt="Profile" class="w-32 h-32 md:w-40 md:h-40 rounded-full object-cover animate-spin-slow group-hover:[animation-play-state:paused] border-4 border-dark">
+                <span class="absolute -bottom-8 left-1/2 -translate-x-1/2 bg-black/80 text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Add me on Discord</span>
+            </a>
+
+            <div>
+                <h1 class="text-5xl md:text-7xl font-bold tracking-tight neon-text mb-2">GEN</h1>
+                <p class="text-xl md:text-2xl text-gray-300 font-medium">@patipuh_prop5</p>
+                <div class="flex items-center justify-center gap-2 mt-2 text-sm text-gray-400">
+                    <i class="fas fa-map-marker-alt text-accent1"></i>
+                    <span>From Indonesia</span>
+                </div>
+            </div>
+
+            <div class="glass-card px-6 py-2 rounded-full text-lg font-mono text-accent1 shadow-[0_0_15px_rgba(59,130,246,0.2)]">
+                <i class="far fa-clock mr-2"></i><span id="clock-display">00 : 00 : 00 (WIB)</span>
+            </div>
+
+            <div class="h-12 mt-4 text-lg md:text-xl text-gray-300">
+                <span id="typed-text"></span><span class="cursor"></span>
+            </div>
+            
+            <a href="#about" class="mt-8 animate-bounce text-gray-400 hover:text-white transition-colors">
+                <i class="fas fa-chevron-down text-2xl"></i>
+            </a>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl pb-20 space-y-32">
+        <section id="about" class="reveal pt-10">
+            <h2 class="text-3xl font-bold mb-8 flex items-center gap-3">
+                <i class="fas fa-user-astronaut text-accent2"></i> About Me
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="glass-card rounded-2xl p-6 neon-box transition-all duration-300">
+                    <div class="text-accent1 mb-3"><i class="fas fa-utensils text-2xl"></i></div>
+                    <h3 class="text-lg font-semibold text-white mb-2">Makanan / Minuman</h3>
+                    <p class="text-gray-400 text-sm">bersih, enak, halal, dan bisa dimakan</p>
+                </div>
+                <div class="glass-card rounded-2xl p-6 neon-box transition-all duration-300">
+                    <div class="text-accent2 mb-3"><i class="fas fa-gamepad text-2xl"></i></div>
+                    <h3 class="text-lg font-semibold text-white mb-2">Game</h3>
+                    <p class="text-gray-400 text-sm">MLBB, Minecraft, dll</p>
+                </div>
+                <div class="glass-card rounded-2xl p-6 neon-box transition-all duration-300">
+                    <div class="text-accent1 mb-3"><i class="fas fa-music text-2xl"></i></div>
+                    <h3 class="text-lg font-semibold text-white mb-2">Music</h3>
+                    <p class="text-gray-400 text-sm">Tears for Fears - Everybody Wants to Rule the World</p>
+                </div>
+                <div class="glass-card rounded-2xl p-6 neon-box transition-all duration-300">
+                    <div class="text-accent2 mb-3"><i class="fas fa-laptop-code text-2xl"></i></div>
+                    <h3 class="text-lg font-semibold text-white mb-2">Hobi</h3>
+                    <p class="text-gray-400 text-sm">coding stuff</p>
+                </div>
+                <div class="glass-card rounded-2xl p-6 neon-box transition-all duration-300">
+                    <div class="text-accent1 mb-3"><i class="fas fa-mask text-2xl"></i></div>
+                    <h3 class="text-lg font-semibold text-white mb-2">Character</h3>
+                    <p class="text-gray-400 text-sm">Asagiri Gen</p>
+                </div>
+                <div class="glass-card rounded-2xl p-6 neon-box transition-all duration-300">
+                    <div class="text-accent2 mb-3"><i class="fas fa-quote-left text-2xl"></i></div>
+                    <h3 class="text-lg font-semibold text-white mb-2">Prinsip</h3>
+                    <p class="text-gray-400 text-sm italic">"i dont know or i dont have prinsip"</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="reveal">
+            <h2 class="text-3xl font-bold mb-8 flex items-center gap-3">
+                <i class="fas fa-code text-accent1"></i> Language & Tools
+            </h2>
+            <div class="space-y-8">
+                <div>
+                    <h3 class="text-xl text-gray-300 mb-4 font-medium border-b border-gray-700 pb-2">Languages</h3>
+                    <div class="flex flex-wrap gap-4">
+                        <div class="glass-card px-5 py-3 rounded-xl flex items-center gap-3 hover:-translate-y-1 transition-transform">
+                            <i class="fab fa-js text-yellow-400 text-xl"></i> <span>JavaScript</span>
+                        </div>
+                        <div class="glass-card px-5 py-3 rounded-xl flex items-center gap-3 hover:-translate-y-1 transition-transform">
+                            <i class="fab fa-python text-blue-400 text-xl"></i> <span>Python</span>
+                        </div>
+                        <div class="glass-card px-5 py-3 rounded-xl flex items-center gap-3 hover:-translate-y-1 transition-transform">
+                            <i class="fab fa-css3-alt text-blue-500 text-xl"></i> <span>CSS</span>
+                        </div>
+                        <div class="glass-card px-5 py-3 rounded-xl flex flex-col items-center justify-center gap-1 hover:-translate-y-1 transition-transform">
+                            <div class="flex items-center gap-3">
+                                <i class="fab fa-html5 text-orange-500 text-xl"></i> <span>HTML</span>
+                            </div>
+                        </div>
+                        <div class="glass-card px-5 py-3 rounded-xl flex items-center gap-3 hover:-translate-y-1 transition-transform">
+                            <strong class="text-blue-600 text-xl">C++</strong>
+                        </div>
+                        <div class="glass-card px-5 py-3 rounded-xl flex items-center gap-3 hover:-translate-y-1 transition-transform">
+                            <strong class="text-purple-500 text-xl">C#</strong>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-xl text-gray-300 mb-4 font-medium border-b border-gray-700 pb-2">Tools</h3>
+                    <div class="flex flex-wrap gap-4">
+                        <div class="glass-card px-5 py-3 rounded-xl flex items-center gap-3 border border-green-500/30">
+                            <i class="fas fa-terminal text-green-400 text-xl"></i> <span>Termux</span>
+                        </div>
+                        <div class="glass-card px-5 py-3 rounded-xl flex items-center gap-3 border border-blue-500/30">
+                            <i class="fas fa-edit text-blue-400 text-xl"></i> <span>SPCK Editor</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="player" class="reveal">
+            <h2 class="text-3xl font-bold mb-8 flex items-center gap-3">
+                <i class="fas fa-compact-disc text-accent2"></i> Vibes Player
+            </h2>
+            <div class="glass-card rounded-3xl p-6 md:p-8 max-w-md mx-auto relative overflow-hidden">
+                <div class="absolute -top-10 -right-10 w-32 h-32 bg-accent2 rounded-full mix-blend-multiply filter blur-[50px] opacity-30"></div>
+                <div class="flex flex-col items-center z-10 relative">
+                    <div class="relative w-48 h-48 mb-6">
+                        <img src="CD.jpeg" onerror="this.src='https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?q=80&w=500&auto=format&fit=crop'" id="cd-image" class="w-full h-full rounded-full object-cover border-4 border-gray-800 shadow-2xl cd-spin paused" alt="CD">
+                        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-8 h-8 bg-dark rounded-full border-2 border-gray-700"></div>
+                    </div>
+                    <h3 id="track-title" class="text-xl font-bold text-white mb-1">Everybody Wants to Rule the World - Tears for Fears</h3>
+                    <p class="text-sm text-accent1 mb-6">Local Playlist</p>
+                    <div class="w-full flex items-center gap-3 mb-4 text-xs font-mono">
+                        <span id="current-time">0:00</span>
+                        <input type="range" id="progress-bar" value="0" min="0" max="100" class="flex-1">
+                        <span id="duration-time">0:00</span>
+                    </div>
+                    <div class="flex items-center justify-center gap-6 mb-6">
+                        <button id="prev-btn" class="text-gray-400 hover:text-white"><i class="fas fa-step-backward text-xl"></i></button>
+                        <button id="play-btn" class="w-14 h-14 bg-gradient-to-r from-accent1 to-accent2 rounded-full flex items-center justify-center text-white shadow-lg"><i class="fas fa-play text-xl ml-1" id="play-icon"></i></button>
+                        <button id="next-btn" class="text-gray-400 hover:text-white"><i class="fas fa-step-forward text-xl"></i></button>
+                    </div>
+                    <div class="w-full flex flex-col gap-4 bg-gray-900/50 p-4 rounded-xl">
+                        <div class="flex items-center justify-between">
+                            <select id="speed-control" class="bg-transparent text-sm outline-none">
+                                <option value="0.5" class="bg-dark">0.5x</option>
+                                <option value="1" class="bg-dark" selected>1.0x</option>
+                                <option value="1.5" class="bg-dark">1.5x</option>
+                                <option value="2" class="bg-dark">2.0x</option>
+                            </select>
+                            <button id="reverse-btn" class="text-sm px-3 py-1 rounded border border-gray-600 text-gray-300 flex items-center gap-2"><i class="fas fa-history"></i> Reverse FX(tidak disarankan)</button>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-volume-down text-gray-400"></i>
+                            <input type="range" id="volume-bar" value="100" min="0" max="100" class="flex-1">
+                            <i class="fas fa-volume-up text-gray-400"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <audio id="audio-element"></audio>
+        </section>
+
+        <section id="projects" class="reveal">
+            <h2 class="text-3xl font-bold mb-8 flex items-center gap-3"><i class="fas fa-folder-open text-accent1"></i> My Projects</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="glass-card rounded-2xl p-6 neon-box flex flex-col justify-between h-full">
+                    <div>
+                        <div class="w-12 h-12 bg-blue-500/20 rounded-lg flex items-center justify-center mb-4 text-accent1"><i class="fas fa-qrcode text-2xl"></i></div>
+                        <h3 class="text-xl font-bold text-white mb-2">QR Code Generator</h3>
+                        <p class="text-gray-400 text-sm mb-6">Tool stuff untuk men-generate QR Code dari teks atau URL.</p>
+                    </div>
+                    <button onclick="openModal('https://userani-alt.github.io/Tool_2/')" class="w-full py-3 rounded-lg border border-accent1 text-accent1 hover:bg-accent1 hover:text-white transition-colors">View Project</button>
+                </div>
+                <div class="glass-card rounded-2xl p-6 neon-box flex flex-col justify-between h-full">
+                    <div>
+                        <div class="w-12 h-12 bg-purple-500/20 rounded-lg flex items-center justify-center mb-4 text-accent2"><i class="fas fa-link text-2xl"></i></div>
+                        <h3 class="text-xl font-bold text-white mb-2">URL Shortener</h3>
+                        <p class="text-gray-400 text-sm mb-6">Persingkat URL panjang.</p>
+                    </div>
+                    <button onclick="openModal('https://userani-alt.github.io/Tool_1/')" class="w-full py-3 rounded-lg border border-accent2 text-accent2 hover:bg-accent2 hover:text-white transition-colors">View Project</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="blog" class="reveal text-center py-10">
+            <div class="glass-card rounded-3xl p-10 max-w-2xl mx-auto border-t-4 border-accent1">
+                <i class="fas fa-pen-nib text-4xl text-gray-500 mb-4"></i>
+                <h2 class="text-2xl font-bold mb-4">Blog</h2>
+                <p class="text-gray-300 text-lg mb-8">"I dont have linked, but i havr GitHub"</p>
+                <a href="https://github.com/userani-alt" target="_blank" class="inline-flex items-center gap-3 px-8 py-4 bg-gray-800 hover:bg-gray-700 text-white rounded-full font-semibold transition-all shadow-lg"><i class="fab fa-github text-2xl"></i> Visit My GitHub</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="border-t border-gray-800 bg-dark py-8 text-center mt-auto">
+        <p class="text-gray-500 text-sm">© 2026 GEN Portfolio. All rights reserved.</p>
+    </footer>
+
+    <div id="project-modal" class="fixed inset-0 z-50 flex items-center justify-center hidden bg-black/70 opacity-0 transition-opacity duration-300">
+        <div class="glass-card rounded-2xl p-8 max-w-sm w-[90%] transform scale-95 transition-transform duration-300 text-center relative overflow-hidden" id="modal-content">
+            <div class="text-yellow-500 mb-4"><i class="fas fa-exclamation-triangle text-4xl"></i></div>
+            <h3 class="text-xl font-bold text-white mb-2">Peringatan</h3>
+            <p class="text-gray-300 mb-6">Klik <strong>Visit Site</strong> untuk masuk ke halaman project ini.</p>
+            <div class="flex gap-3 justify-center">
+                <button onclick="closeModal()" class="px-4 py-2 rounded-lg bg-gray-700 text-white hover:bg-gray-600">Batal</button>
+                <a id="modal-visit-link" href="#" target="_blank" onclick="closeModal()" class="px-6 py-2 rounded-lg bg-gradient-to-r from-accent1 to-accent2 text-white font-semibold">Visit Site</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function updateClock() {
+            const now = new Date();
+            const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+            const wibTime = new Date(utc + (3600000 * 7));
+            const h = String(wibTime.getHours()).padStart(2, '0');
+            const m = String(wibTime.getMinutes()).padStart(2, '0');
+            const s = String(wibTime.getSeconds()).padStart(2, '0');
+            document.getElementById('clock-display').textContent = `${h} : ${m} : ${s} (WIB)`;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        const texts = ["membuat website itu susah boss.", "nyontek afkar dikit.", "ngapain yah."];
+        let tIdx = 0, cIdx = 0, isDel = false;
+        const typingEl = document.getElementById('typed-text');
+        
+        function type() {
+            const current = texts[tIdx];
+            cIdx = isDel ? cIdx - 1 : cIdx + 1;
+            typingEl.textContent = current.substring(0, cIdx);
+            let speed = isDel ? 50 : 100;
+            if (!isDel && cIdx === current.length) { speed = 5000; isDel = true; }
+            else if (isDel && cIdx === 0) { isDel = false; tIdx = (tIdx + 1) % texts.length; speed = 500; }
+            setTimeout(type, speed);
+        }
+        setTimeout(type, 1000);
+
+        const playlist = [
+            { file: "Backsound1.mp3", title: "Everybody Wants to Rule the World - Tears for Fears", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" },
+            { file: "Backsound2.mp3", title: "What You Won't Do For Love - Bobby Caldwell", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" },
+            { file: "Backsound3.mp3", title: "Put Your Head On My Shoulder - Paul Anka", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3" }
+        ];
+        
+        let curTIdx = 0, isP = false, isRev = false;
+        const audio = document.getElementById('audio-element');
+        const playBtn = document.getElementById('play-btn'), playIcon = document.getElementById('play-icon');
+        const trackTitle = document.getElementById('track-title'), progressBar = document.getElementById('progress-bar');
+        const currentTimeEl = document.getElementById('current-time'), durationTimeEl = document.getElementById('duration-time');
+        const cdImg = document.getElementById('cd-image'), speedCtrl = document.getElementById('speed-control');
+        const revBtn = document.getElementById('reverse-btn'), volBar = document.getElementById('volume-bar');
+
+        function loadTrack(idx) {
+            trackTitle.textContent = playlist[idx].title;
+            audio.src = playlist[idx].file;
+            audio.onerror = () => { if(audio.src.includes(playlist[idx].file)) audio.src = playlist[idx].src; };
+            audio.load();
+            audio.playbackRate = parseFloat(speedCtrl.value);
+            if (isP) { audio.play(); cdImg.classList.remove('paused'); }
+        }
+
+        playBtn.addEventListener('click', () => {
+            if (isP) { audio.pause(); playIcon.className = 'fas fa-play text-xl ml-1'; cdImg.classList.add('paused'); }
+            else { audio.play(); playIcon.className = 'fas fa-pause text-xl'; cdImg.classList.remove('paused'); }
+            isP = !isP;
+        });
+
+        document.getElementById('prev-btn').addEventListener('click', () => { curTIdx = (curTIdx - 1 + playlist.length) % playlist.length; loadTrack(curTIdx); });
+        document.getElementById('next-btn').addEventListener('click', () => { curTIdx = (curTIdx + 1) % playlist.length; loadTrack(curTIdx); });
+
+        audio.addEventListener('timeupdate', () => {
+            if (!isNaN(audio.duration)) {
+                progressBar.value = (audio.currentTime / audio.duration) * 100;
+                const fmt = (s) => { const m = Math.floor(s/60)||0, sec = Math.floor(s%60)||0; return `${m}:${sec<10?'0':''}${sec}`; };
+                currentTimeEl.textContent = fmt(audio.currentTime);
+            }
+        });
+
+        audio.addEventListener('loadedmetadata', () => {
+            const fmt = (s) => { const m = Math.floor(s/60)||0, sec = Math.floor(s%60)||0; return `${m}:${sec<10?'0':''}${sec}`; };
+            durationTimeEl.textContent = fmt(audio.duration);
+        });
+
+        audio.addEventListener('ended', () => { curTIdx = (curTIdx + 1) % playlist.length; loadTrack(curTIdx); });
+        progressBar.addEventListener('input', (e) => audio.currentTime = (audio.duration / 100) * e.target.value);
+        volBar.addEventListener('input', (e) => audio.volume = e.target.value / 100);
+        speedCtrl.addEventListener('change', (e) => audio.playbackRate = parseFloat(e.target.value));
+        revBtn.addEventListener('click', () => {
+            isRev = !isRev;
+            cdImg.classList.toggle('reverse', isRev);
+            revBtn.classList.toggle('bg-accent2', isRev);
+            revBtn.classList.toggle('text-white', isRev);
+        });
+
+        loadTrack(curTIdx);
+
+        const modal = document.getElementById('project-modal'), mContent = document.getElementById('modal-content'), mLink = document.getElementById('modal-visit-link');
+        function openModal(url) {
+            mLink.href = url; modal.classList.remove('hidden');
+            setTimeout(() => { modal.classList.remove('opacity-0'); mContent.classList.replace('scale-95', 'scale-100'); }, 10);
+        }
+        function closeModal() {
+            modal.classList.add('opacity-0'); mContent.classList.replace('scale-100', 'scale-95');
+            setTimeout(() => modal.classList.add('hidden'), 300);
+        }
+
+        function reveal() {
+            const revs = document.querySelectorAll('.reveal');
+            revs.forEach(r => { if (r.getBoundingClientRect().top < window.innerHeight - 100) r.classList.add('active'); });
+        }
+        window.addEventListener('scroll', reveal);
+        reveal();
+    </script>
+</body>
+</html>
